@@ -1,0 +1,212 @@
+/* ==========================================================
+   NATURE EDEN GEMS AND JEWELRY - Emerald & Gold Luxury UI
+   ========================================================== */
+
+:root {
+    --emerald: #136758;
+    --emerald-deep: #0B3F36;
+    --emerald-soft: #1B8270;
+    --emerald-tint: #EAF4F1;
+    --gold: #CFAA55;
+    --gold-soft: #F5EBD1;
+    --cream: #F6F1EA;
+    --ring: #22252A;
+    --ruby: #9E4747;
+}
+
+html.lenis, html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums lining-nums;
+    background-color: var(--cream);
+    color: var(--ring);
+    overflow-x: hidden;
+}
+
+h1, h2, .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+input, select, textarea, button {
+    font-family: inherit;
+}
+
+/* Emblem logo dalam lingkaran */
+.brand-emblem {
+    background-color: var(--emerald);
+    background-image: url('../images/logo-sultan.jpeg');
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+    background-position: center 35%;
+
+}
+
+/* Luxury Emerald Gradient Surfaces */
+.bg-emerald-luxury {
+    background: linear-gradient(135deg, #0B3F36 0%, #136758 55%, #177867 100%);
+}
+
+.header-scrolled {
+    box-shadow: 0 12px 32px -8px rgba(11, 63, 54, 0.35);
+    backdrop-filter: blur(10px);
+}
+
+/* ---------- HERO SLIDER ---------- */
+.hero-slider {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: calc(100vh - 140px);
+    min-height: 460px;
+    max-height: 680px;
+    background: var(--emerald-deep);
+}
+
+.hero-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.hero-slide {
+    min-width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-tone-emerald  { background-color: #136758; background-image: linear-gradient(135deg, #0B3F36 0%, #136758 60%, #1B8270 100%); }
+.hero-tone-ring     { background-color: #1E2524; background-image: linear-gradient(135deg, #0B3F36 0%, #22252A 100%); }
+.hero-tone-sapphire { background-color: #16494A; background-image: linear-gradient(135deg, #0B3F36 0%, #2B5666 100%); }
+
+.hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 9999px;
+    border: 1px solid rgba(207, 170, 85, 0.75);
+    background: rgba(11, 63, 54, 0.65);
+    backdrop-filter: blur(6px);
+    color: #CFAA55;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, transform 0.25s;
+    z-index: 5;
+}
+.hero-arrow:hover {
+    background: #CFAA55;
+    color: #0B3F36;
+    transform: translateY(-50%) scale(1.06);
+}
+.hero-prev { left: 20px; }
+.hero-next { right: 20px; }
+
+.hero-dots {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 5;
+}
+.hero-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    border: 1px solid #CFAA55;
+    background: rgba(11, 63, 54, 0.35);
+    cursor: pointer;
+    padding: 0;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s;
+}
+.hero-dot.active { width: 30px; background: #CFAA55; }
+
+/* SweetAlert2 Emerald & Gold Theme */
+.swal2-popup.sultan-swal {
+    background: #FAF7F2 !important;
+    color: #22252A !important;
+    border: 1.5px solid rgba(207, 170, 85, 0.65) !important;
+    border-radius: 1.5rem !important;
+    box-shadow: 0 25px 50px -12px rgba(11, 63, 54, 0.28) !important;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+}
+.swal2-title.sultan-swal-title {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    color: #0B3F36 !important;
+    font-weight: 800 !important;
+}
+.swal2-confirm.sultan-swal-confirm {
+    background: #136758 !important;
+    color: #F6F1EA !important;
+    border-radius: 0.75rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    font-size: 0.75rem !important;
+    padding: 0.8rem 1.5rem !important;
+}
+.swal2-confirm.sultan-swal-confirm:hover {
+    background: #0B3F36 !important;
+}
+.swal2-cancel.sultan-swal-cancel {
+    background: #E6DDCF !important;
+    color: #22252A !important;
+    border-radius: 0.75rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    font-size: 0.75rem !important;
+    padding: 0.8rem 1.5rem !important;
+}
+.swal2-toast.sultan-swal-toast {
+    background: #0B3F36 !important;
+    color: #F6F1EA !important;
+    border: 1px solid rgba(207, 170, 85, 0.6) !important;
+    border-radius: 1rem !important;
+}
+
+/* Custom scrollbar for bid history */
+.sultan-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.sultan-scroll::-webkit-scrollbar-track { background: #F6F1EA; border-radius: 999px; }
+.sultan-scroll::-webkit-scrollbar-thumb { background: rgba(19, 103, 88, 0.35); border-radius: 999px; }
+.sultan-scroll::-webkit-scrollbar-thumb:hover { background: #136758; }
+
+/* Hide scrollbar for Shopee-style horizontal mobile category strips */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Crisp Emerald-Gold card outline for product selection */
+.gem-card-outline {
+    border: 1.5px solid rgba(19, 103, 88, 0.22);
+    box-shadow: 0 2px 10px -3px rgba(11, 63, 54, 0.08), 0 0 0 1px rgba(207, 170, 85, 0.22);
+}
+.gem-card-outline:hover {
+    border-color: #136758;
+    box-shadow: 0 14px 28px -10px rgba(19, 103, 88, 0.22), 0 0 0 1.5px rgba(207, 170, 85, 0.55);
+}
+
+@media (max-width: 640px) {
+    .hero-arrow { display: none; }
+    .hero-slider { height: 60vh; min-height: 360px; }
+}
+
