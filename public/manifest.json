@@ -1,0 +1,26 @@
+{
+  "name": "Nature Eden Gems and Jewelry",
+  "short_name": "Nature Eden",
+  "description": "Lelang batu permata eksklusif dan kerajinan ring perak pilihan bersertifikat memo laboratorium.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f1e8",
+  "theme_color": "#0B4429",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/images/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\SiteSetting;
+
 class ContactController extends Controller
 {
     public function index()
     {
-        $c = config('contact');
+        $c = SiteSetting::contact();
 
-        // Perhatikan tanda "?" sebelum text, dan pakai rawurlencode supaya spasi jadi %20
         $waUrl = 'https://wa.me/' . $c['whatsapp'] . '?text=' . rawurlencode($c['wa_message']);
 
         return view('kontak', compact('c', 'waUrl'));

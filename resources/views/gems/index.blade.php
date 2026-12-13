@@ -5,32 +5,34 @@
     $selectedTreatment = array_key_exists(request('treatment'), $treatmentOptions ?? []) ? request('treatment') : '';
     $activeSort = request('sort', 'ending_soon');
     $hasActiveFilter = request()->anyFilled(['category', 'item_type', 'treatment', 'silver_purity', 'side_stone', 'free_resize', 'price_range', 'search']);
+
+    $catalogLiveSig = $gems->total() . '|' . $gems->map(fn ($g) => $g->id . ':' . (int) $g->current_bid . ':' . $g->bids->count() . ':' . ($g->isEnded() ? '1' : '0') . ':' . optional($g->end_time)->timestamp . ':' . optional($g->updated_at)->timestamp)->implode('|');
 @endphp
 
-<div class="container mx-auto px-4 py-8">
+<div class="container mx-auto px-3 sm:px-4 py-4 lg:py-8">
 
-    <!-- Breadcrumb -->
-    <nav class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-6 flex items-center space-x-2">
+    <!-- Breadcrumb (desktop/tablet saja) -->
+    <nav class="hidden lg:flex text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-6 items-center space-x-2">
         <a href="{{ route('home') }}" class="hover:text-sultan-emerald transition">BERANDA</a>
         <span>&rsaquo;</span>
         <span class="text-sultan-emerald-deep font-extrabold">{{ $selectedCategory ? $selectedCategory->name : 'SEMUA KATALOG LELANG' }}</span>
     </nav>
 
     <!-- Header Katalog -->
-    <div class="gsap-reveal bg-white border border-sultan-gold/40 rounded-3xl p-6 md:p-7 mb-8 shadow-sm">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+    <div class="gsap-reveal bg-white border border-sultan-gold/40 rounded-3xl p-4 sm:p-6 md:p-7 mb-4 lg:mb-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 lg:gap-5">
             <div>
                 <span class="text-[10px] font-extrabold tracking-[0.25em] text-sultan-emerald uppercase block mb-1">COLLECTION CATALOG</span>
-                <h1 class="font-serif text-2xl md:text-3xl font-black text-sultan-emerald-deep uppercase tracking-tight">
+                <h1 class="font-serif text-xl sm:text-2xl md:text-3xl font-black text-sultan-emerald-deep uppercase tracking-tight">
                     {{ $selectedCategory ? $selectedCategory->name : 'Katalog Lelang Permata & Akik' }}
                 </h1>
                 <p class="text-xs text-zinc-500 mt-1">
-                    Menampilkan <strong class="text-sultan-emerald-deep">{{ $gems->total() }}</strong> koleksi terkurasi bergaransi memo laboratorium resmi.
+                    Menampilkan <strong id="live_catalog_count" class="text-sultan-emerald-deep">{{ $gems->total() }}</strong> koleksi terkurasi bergaransi memo laboratorium resmi.
                 </p>
             </div>
 
             <!-- Inline Search + Sorting -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 lg:gap-3">
                 <form action="{{ route('gems.index') }}" method="GET" class="relative">
                     @foreach(request()->except('search', 'page') as $key => $val)
                         @if(!is_array($val))
@@ -63,7 +65,7 @@
 
         <!-- Active Filter Chips (1-click clear) -->
         @if($hasActiveFilter)
-            <div class="mt-4 pt-4 border-t border-zinc-100 flex flex-wrap items-center gap-2 text-[11px]">
+            <div class="mt-3 pt-3 lg:mt-4 lg:pt-4 border-t border-zinc-100 flex flex-wrap items-center gap-2 text-[11px]">
                 <span class="text-zinc-400 font-bold uppercase tracking-wider mr-1">Filter Aktif:</span>
                 @if(request('search'))
                     <a href="{{ request()->fullUrlWithQuery(['search' => null, 'page' => null]) }}" class="inline-flex items-center gap-1.5 bg-sultan-emerald-tint text-sultan-emerald-deep border border-sultan-emerald/25 px-3 py-1 rounded-full font-bold hover:bg-sultan-emerald hover:text-white transition">
@@ -98,30 +100,30 @@
     </div>
 
     <!-- Shopee-style Quick Filter Strip (Mobile & Tablet) -->
-    <div class="lg:hidden mb-4 space-y-3">
+    <div class="lg:hidden mb-4 space-y-2.5">
         <div class="flex overflow-x-auto no-scrollbar gap-2 pb-1">
             <a href="{{ route('gems.index') }}"
-               class="shrink-0 px-3.5 py-2 rounded-full text-[10px] font-extrabold uppercase tracking-wider border transition {{ !$hasActiveFilter ? 'bg-sultan-emerald text-sultan-cream border-sultan-emerald' : 'bg-white text-sultan-emerald-deep border-sultan-gold/50' }}">
+               class="shrink-0 px-3.5 py-2 rounded-full text-[11px] font-extrabold uppercase tracking-wider border transition {{ !$hasActiveFilter ? 'bg-sultan-emerald text-sultan-cream border-sultan-emerald' : 'bg-white text-sultan-emerald-deep border-sultan-gold/50' }}">
                 Semua
             </a>
             <a href="{{ route('gems.index', ['item_type' => 'ring']) }}"
-               class="shrink-0 px-3.5 py-2 rounded-full text-[10px] font-extrabold uppercase tracking-wider border transition {{ request('item_type') === 'ring' ? 'bg-sultan-emerald text-sultan-cream border-sultan-emerald' : 'bg-white text-sultan-emerald-deep border-sultan-gold/50' }}">
+               class="shrink-0 px-3.5 py-2 rounded-full text-[11px] font-extrabold uppercase tracking-wider border transition {{ request('item_type') === 'ring' ? 'bg-sultan-emerald text-sultan-cream border-sultan-emerald' : 'bg-white text-sultan-emerald-deep border-sultan-gold/50' }}">
                 Ring + Stone
             </a>
             <a href="{{ route('gems.index', ['item_type' => 'loose']) }}"
-               class="shrink-0 px-3.5 py-2 rounded-full text-[10px] font-extrabold uppercase tracking-wider border transition {{ request('item_type') === 'loose' ? 'bg-sultan-emerald text-sultan-cream border-sultan-emerald' : 'bg-white text-sultan-emerald-deep border-sultan-gold/50' }}">
+               class="shrink-0 px-3.5 py-2 rounded-full text-[11px] font-extrabold uppercase tracking-wider border transition {{ request('item_type') === 'loose' ? 'bg-sultan-emerald text-sultan-cream border-sultan-emerald' : 'bg-white text-sultan-emerald-deep border-sultan-gold/50' }}">
                 Loose Stone
             </a>
             <a href="{{ route('gems.index', ['free_resize' => 1]) }}"
-               class="shrink-0 px-3.5 py-2 rounded-full text-[10px] font-extrabold uppercase tracking-wider border transition {{ request()->boolean('free_resize') ? 'bg-sultan-emerald text-sultan-cream border-sultan-emerald' : 'bg-white text-sultan-emerald-deep border-sultan-gold/50' }}">
+               class="shrink-0 px-3.5 py-2 rounded-full text-[11px] font-extrabold uppercase tracking-wider border transition {{ request()->boolean('free_resize') ? 'bg-sultan-emerald text-sultan-cream border-sultan-emerald' : 'bg-white text-sultan-emerald-deep border-sultan-gold/50' }}">
                 Free Resize
             </a>
             <a href="{{ route('gems.index', ['price_range' => 'cheap']) }}"
-               class="shrink-0 px-3.5 py-2 rounded-full text-[10px] font-extrabold uppercase tracking-wider border transition {{ request('price_range') === 'cheap' ? 'bg-sultan-emerald text-sultan-cream border-sultan-emerald' : 'bg-white text-sultan-emerald-deep border-sultan-gold/50' }}">
+               class="shrink-0 px-3.5 py-2 rounded-full text-[11px] font-extrabold uppercase tracking-wider border transition {{ request('price_range') === 'cheap' ? 'bg-sultan-emerald text-sultan-cream border-sultan-emerald' : 'bg-white text-sultan-emerald-deep border-sultan-gold/50' }}">
                 &le; Rp 500rb
             </a>
             <a href="{{ route('gems.index', ['price_range' => 'expensive']) }}"
-               class="shrink-0 px-3.5 py-2 rounded-full text-[10px] font-extrabold uppercase tracking-wider border transition {{ request('price_range') === 'expensive' ? 'bg-sultan-emerald text-sultan-cream border-sultan-emerald' : 'bg-white text-sultan-emerald-deep border-sultan-gold/50' }}">
+               class="shrink-0 px-3.5 py-2 rounded-full text-[11px] font-extrabold uppercase tracking-wider border transition {{ request('price_range') === 'expensive' ? 'bg-sultan-emerald text-sultan-cream border-sultan-emerald' : 'bg-white text-sultan-emerald-deep border-sultan-gold/50' }}">
                 Sultan &ge; 2.5jt
             </a>
         </div>
@@ -202,9 +204,9 @@
                                 @endforeach
                             </div>
                         @else
-                            <p class="text-[11px] text-zinc-400 font-medium bg-sultan-cream/60 p-2.5 rounded-xl border border-zinc-200">
-                                Pilih jenis batu (Safir / Rubi / Zamrud) untuk memfilter treatment spesifik.
-                            </p>
+                         <p class="text-[11px] text-zinc-400 font-medium bg-sultan-cream/60 p-2.5 rounded-xl border border-zinc-200">
+                            Pilih jenis batu (Safir / Rubi) untuk memfilter treatment spesifik.
+                        </p>
                         @endif
                     </div>
 
@@ -262,8 +264,8 @@
             </div>
         </aside>
 
-        <!-- GRID PRODUK (2 Kolom ala Shopee di Mobile) -->
-        <section class="lg:col-span-3">
+        <!-- GRID PRODUK (2 Kolom ala Shopee di Mobile) — Live Auto-Sync -->
+        <section id="live_catalog_section" data-live-sig="{{ $catalogLiveSig }}" class="lg:col-span-3">
             <div class="gsap-card-grid grid grid-cols-2 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5 lg:gap-6">
                 @forelse($gems as $gem)
                     @include('partials.gem-card', ['gem' => $gem])
@@ -297,6 +299,57 @@
         box?.classList.toggle('hidden');
         chev?.classList.toggle('rotate-180');
     });
+
+    // Live Auto-Sync Katalog Lelang (update harga bid, jumlah bid, status, & koleksi baru tanpa refresh)
+    (function () {
+        const section = document.getElementById('live_catalog_section');
+        const countEl = document.getElementById('live_catalog_count');
+        if (!section) return;
+
+        let busy = false;
+        let timer = null;
+
+        async function syncCatalog() {
+            if (busy || document.hidden) return;
+            const activeTag = document.activeElement?.tagName;
+            if (activeTag === 'INPUT' || activeTag === 'SELECT' || activeTag === 'TEXTAREA') return;
+
+            busy = true;
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.set('_live', String(Date.now()));
+                const res = await fetch(url.toString(), { credentials: 'same-origin', cache: 'no-store' });
+                if (!res.ok) return;
+
+                const html = await res.text();
+                const doc = new DOMParser().parseFromString(html, 'text/html');
+                const nextSection = doc.getElementById('live_catalog_section');
+                if (!nextSection) return;
+
+                if (nextSection.dataset.liveSig && nextSection.dataset.liveSig !== section.dataset.liveSig) {
+                    section.innerHTML = nextSection.innerHTML;
+                    section.dataset.liveSig = nextSection.dataset.liveSig;
+
+                    const nextCount = doc.getElementById('live_catalog_count');
+                    if (countEl && nextCount) countEl.textContent = nextCount.textContent;
+
+                    if (typeof window.sultanUpdateCountdowns === 'function') {
+                        window.sultanUpdateCountdowns();
+                    }
+                }
+            } catch (e) {
+                // abaikan gangguan jaringan sementara
+            } finally {
+                busy = false;
+            }
+        }
+
+        timer = setInterval(syncCatalog, 5000);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) syncCatalog();
+        });
+        window.addEventListener('pagehide', () => clearInterval(timer));
+    })();
 </script>
 @endpush
 @endsection

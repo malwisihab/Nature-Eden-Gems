@@ -1,4 +1,4 @@
-// Nature Eden Gems and Jewelry - Palette: Emerald + Gold + Ivory Cream
+// Nature Eden Gems and Jewelry - Custom Palette (#0B4429, #D3C480, #F28C28, #5F1D2C, #25387B)
 tailwind.config = {
     theme: {
         extend: {
@@ -11,15 +11,16 @@ tailwind.config = {
                 black: '#22252A',
                 sultan: {
                     ring: '#22252A',
-                    emerald: '#136758',
-                    'emerald-deep': '#0B3F36',
-                    'emerald-soft': '#1B8270',
-                    'emerald-tint': '#EAF4F1',
-                    ruby: '#9E4747',
-                    sapphire: '#4A6B82',
+                    emerald: '#0B4429',
+                    'emerald-deep': '#072E1B',
+                    'emerald-soft': '#135E3A',
+                    'emerald-tint': '#EAF3EE',
+                    ruby: '#5F1D2C',
+                    sapphire: '#25387B',
+                    amber: '#F28C28',
                     cream: '#F6F1EA',
-                    gold: '#CFAA55',
-                    'gold-soft': '#F5EBD1',
+                    gold: '#D3C480',
+                    'gold-soft': '#F4EED4',
                 },
                 zinc: {
                     50:  '#FAF7F2',

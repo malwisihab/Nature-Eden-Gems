@@ -16,12 +16,6 @@ return [
             'heat_b' => 'Heat (b)',
             'heat_c' => 'Heat (c)',
         ],
-        'zamrud' => [
-            'non_oil'       => 'Non Oil',
-            'insignificant' => 'Insignificant',
-            'minor'         => 'Minor',
-            'moderate'      => 'Moderate',
-        ],
     ],
 
     'silver' => [

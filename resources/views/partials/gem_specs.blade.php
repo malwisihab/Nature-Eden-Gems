@@ -45,9 +45,17 @@
 
 <div>
     <label class="font-extrabold uppercase tracking-wider block mb-1 text-sultan-emerald-deep">
-        Treatment * <span class="text-zinc-400 normal-case font-semibold">(otomatis sesuai jenis batu)</span>
+        Treatment <span id="f_treatment_req_mark">*</span>
+        <span id="f_treatment_hint" class="text-zinc-400 normal-case font-semibold">(otomatis sesuai jenis batu)</span>
     </label>
+
+    <!-- Dropdown untuk non-Zamrud -->
     <select name="treatment" id="f_treatment" required class="w-full border border-zinc-300 rounded-xl p-2.5 bg-white focus:outline-none focus:border-sultan-emerald focus:ring-1 focus:ring-sultan-emerald"></select>
+
+    <!-- Input ketik manual khusus Zamrud -->
+    <input type="text" name="treatment" id="f_treatment_manual" maxlength="120" disabled
+           placeholder="Ketik manual treatment Zamrud (misal: Non Oil / Minor / Insignificant)"
+           class="hidden w-full border border-zinc-300 rounded-xl p-2.5 bg-white focus:outline-none focus:border-sultan-emerald focus:ring-1 focus:ring-sultan-emerald">
 </div>
 
 <!-- Khusus Ring + Stone -->
@@ -112,10 +120,19 @@
         oil: 'Minor Oil / Treated',
         none: 'Tidak Ada Treatment'
     };
+    const ZAMRUD_LEGACY_LABELS = {
+        non_oil: 'Non Oil',
+        insignificant: 'Insignificant',
+        minor: 'Minor',
+        moderate: 'Moderate'
+    };
 
     const cat = document.getElementById('f_category');
     const type = document.getElementById('f_type');
     const tr = document.getElementById('f_treatment');
+    const trManual = document.getElementById('f_treatment_manual');
+    const trHint = document.getElementById('f_treatment_hint');
+    const trReqMark = document.getElementById('f_treatment_req_mark');
     const ring = document.getElementById('f_ring_box');
     const silver = document.getElementById('f_silver');
     const side = document.getElementById('f_side');
@@ -123,6 +140,32 @@
     function fillTreatments(current) {
         const opt = cat.options[cat.selectedIndex];
         const fam = opt ? (opt.dataset.family || '') : '';
+        const isZamrud = fam === 'zamrud';
+
+        if (isZamrud) {
+            tr.classList.add('hidden');
+            tr.disabled = true;
+            tr.required = false;
+
+            trManual.classList.remove('hidden');
+            trManual.disabled = false;
+            if (current && !trManual.value) {
+                trManual.value = ZAMRUD_LEGACY_LABELS[current] || current;
+            }
+            if (trHint) trHint.textContent = '(isi manual khusus Zamrud — opsional)';
+            if (trReqMark) trReqMark.classList.add('hidden');
+            return;
+        }
+
+        trManual.classList.add('hidden');
+        trManual.disabled = true;
+
+        tr.classList.remove('hidden');
+        tr.disabled = false;
+        tr.required = true;
+        if (trHint) trHint.textContent = '(otomatis sesuai jenis batu)';
+        if (trReqMark) trReqMark.classList.remove('hidden');
+
         const list = TREATMENTS[fam] || FALLBACK;
         tr.innerHTML = '';
         Object.entries(list).forEach(([k, label]) => {
@@ -150,7 +193,7 @@
         side.required = isRing;
     }
 
-    cat.addEventListener('change', () => fillTreatments(tr.value));
+    cat.addEventListener('change', () => fillTreatments(trManual.disabled ? tr.value : trManual.value));
     type.addEventListener('change', toggleRing);
 
     fillTreatments(@json(old('treatment', $g->treatment ?? '')));

@@ -32,6 +32,9 @@
         });
     }
 
+    // Ekspos agar live-sync halaman bisa langsung menyegarkan timer setelah update DOM
+    window.sultanUpdateCountdowns = updateCountdowns;
+
     document.addEventListener('DOMContentLoaded', () => {
         updateCountdowns();
         setInterval(updateCountdowns, 1000);
@@ -149,21 +152,25 @@
             });
         }
 
-        // 6. Motion One tactile micro-interactions
+        // 6. Motion One tactile micro-interactions (event delegation agar tetap jalan setelah live-update)
         if (typeof window.Motion !== 'undefined') {
             const { animate } = window.Motion;
+            let activeMotionBtn = null;
 
-            document.querySelectorAll('.motion-btn').forEach((btn) => {
-                btn.addEventListener('pointerdown', () => {
-                    animate(btn, { scale: 0.96 }, { duration: 0.1 });
-                });
-                btn.addEventListener('pointerup', () => {
-                    animate(btn, { scale: 1 }, { duration: 0.2, easing: [0.22, 1, 0.36, 1] });
-                });
-                btn.addEventListener('pointerleave', () => {
-                    animate(btn, { scale: 1 }, { duration: 0.2 });
-                });
-            });
+            document.addEventListener('pointerdown', (e) => {
+                const btn = e.target.closest('.motion-btn');
+                if (!btn) return;
+                activeMotionBtn = btn;
+                animate(btn, { scale: 0.96 }, { duration: 0.1 });
+            }, { passive: true });
+
+            const resetMotionBtn = () => {
+                if (!activeMotionBtn) return;
+                animate(activeMotionBtn, { scale: 1 }, { duration: 0.2, easing: [0.22, 1, 0.36, 1] });
+                activeMotionBtn = null;
+            };
+            window.addEventListener('pointerup', resetMotionBtn, { passive: true });
+            window.addEventListener('pointercancel', resetMotionBtn, { passive: true });
 
             document.querySelectorAll('.motion-pill').forEach((pill) => {
                 pill.addEventListener('mouseenter', () => {

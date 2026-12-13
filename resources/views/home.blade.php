@@ -21,9 +21,9 @@
 <!-- ============================================================ -->
 <section class="hero-slider" id="heroSlider" aria-label="Banner utama">
     <div class="hero-track" id="heroTrack">
-        @foreach($slides as $s)
+               @foreach($slides as $s)
             <div class="hero-slide hero-tone-{{ $s['tone'] }}"
-                 @if($s['has_image']) style="background-image: linear-gradient(95deg, rgba(11,63,54,.88) 0%, rgba(19,103,88,.55) 55%, rgba(11,63,54,.2) 100%), url('{{ asset($s['image']) }}');" @endif>
+                 @if($s['has_image']) style="background-image: linear-gradient(95deg, rgba(7,46,27,.88) 0%, rgba(11,68,41,.55) 55%, rgba(7,46,27,.2) 100%), url('{{ asset($s['image']) }}');" @endif>
                 <div class="container mx-auto px-6 h-full flex items-center">
                     <div class="max-w-xl">
                         <span class="hero-animate inline-flex items-center gap-2 bg-sultan-emerald-deep/70 border border-sultan-gold/50 text-sultan-gold text-[10px] md:text-xs font-extrabold tracking-[0.28em] uppercase px-3.5 py-1.5 rounded-full mb-5 backdrop-blur-sm">
@@ -68,8 +68,10 @@
     @php
         $zamrudCat = $categories->first(fn ($c) => preg_match('/zamrud|emerald/i', $c->slug . ' ' . $c->name));
         $zamrudUrl = $zamrudCat
-            ? route('gems.index', ['category' => $zamrudCat->slug, 'treatment' => 'non_oil'])
+            ? route('gems.index', ['category' => $zamrudCat->slug])
             : route('gems.index');
+
+        $homeLiveSig = $totalGems . '|' . $liveAuctions->map(fn ($g) => $g->id . ':' . (int) $g->current_bid . ':' . $g->bids->count() . ':' . ($g->isEnded() ? '1' : '0') . ':' . optional($g->end_time)->timestamp . ':' . optional($g->updated_at)->timestamp)->implode('|');
     @endphp
 
     <!-- CARA MUDAH IKUT LELANG (3 LANGKAH - OPSI 2 COMPACT & ANIMATED) -->
@@ -208,7 +210,7 @@
         </div>
     </div>
 
-    <!-- GRID LELANG (2 Kolom ala Shopee di Mobile) -->
+    <!-- GRID LELANG (2 Kolom ala Shopee di Mobile) — Live Auto-Sync -->
     <div class="mb-8">
         <div class="gsap-reveal flex flex-row justify-between items-end mb-5 sm:mb-8 border-b border-sultan-gold/40 pb-3.5 sm:pb-4 gap-3">
             <div>
@@ -216,12 +218,12 @@
                 <h2 class="font-serif text-xl sm:text-2xl md:text-3xl font-black text-sultan-emerald-deep uppercase tracking-tight">Katalog Lelang</h2>
             </div>
             <a href="{{ route('gems.index') }}" class="motion-btn inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold tracking-widest text-sultan-emerald hover:text-sultan-emerald-deep uppercase whitespace-nowrap bg-sultan-emerald-tint px-3.5 sm:px-4 py-2 rounded-full border border-sultan-emerald/25 transition">
-                <span>SEMUA ({{ $totalGems }})</span>
+                <span>SEMUA (<span id="live_home_total">{{ $totalGems }}</span>)</span>
                 <i class="fa fa-arrow-right text-[10px]"></i>
             </a>
         </div>
 
-        <div class="gsap-card-grid grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
+        <div id="live_home_auctions" data-live-sig="{{ $homeLiveSig }}" class="gsap-card-grid grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
             @forelse($liveAuctions as $gem)
                 @include('partials.gem-card', ['gem' => $gem])
             @empty
@@ -244,6 +246,52 @@
                 card.classList.add("is-tapped");
             });
         });
+
+        // Live Auto-Sync Beranda (update harga bid & status lelang tanpa refresh)
+        const grid = document.getElementById('live_home_auctions');
+        const totalEl = document.getElementById('live_home_total');
+        if (!grid) return;
+
+        let busy = false;
+        let timer = null;
+
+        async function syncHomeAuctions() {
+            if (busy || document.hidden) return;
+            busy = true;
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.set('_live', String(Date.now()));
+                const res = await fetch(url.toString(), { credentials: 'same-origin', cache: 'no-store' });
+                if (!res.ok) return;
+
+                const html = await res.text();
+                const doc = new DOMParser().parseFromString(html, 'text/html');
+                const nextGrid = doc.getElementById('live_home_auctions');
+                if (!nextGrid) return;
+
+                if (nextGrid.dataset.liveSig && nextGrid.dataset.liveSig !== grid.dataset.liveSig) {
+                    grid.innerHTML = nextGrid.innerHTML;
+                    grid.dataset.liveSig = nextGrid.dataset.liveSig;
+
+                    const nextTotal = doc.getElementById('live_home_total');
+                    if (totalEl && nextTotal) totalEl.textContent = nextTotal.textContent;
+
+                    if (typeof window.sultanUpdateCountdowns === 'function') {
+                        window.sultanUpdateCountdowns();
+                    }
+                }
+            } catch (e) {
+                // abaikan gangguan sementara
+            } finally {
+                busy = false;
+            }
+        }
+
+        timer = setInterval(syncHomeAuctions, 6000);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) syncHomeAuctions();
+        });
+        window.addEventListener('pagehide', () => clearInterval(timer));
     })();
 </script>
 

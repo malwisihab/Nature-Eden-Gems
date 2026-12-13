@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Category;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -24,6 +25,7 @@ abstract class GemFormRequest extends FormRequest
         $this->merge([
             'title' => $cleanString('title'),
             'store_name' => $cleanString('store_name'),
+            'treatment' => $cleanString('treatment'),
             'carat' => $caratNumeric !== '' ? $caratNumeric : null,
             'dimensions' => $cleanString('dimensions'),
             'origin' => $cleanString('origin'),
@@ -32,6 +34,23 @@ abstract class GemFormRequest extends FormRequest
             'image_url' => $cleanString('image_url'),
             'video_url' => $cleanString('video_url'),
         ]);
+    }
+
+    protected function isZamrudCategory(): bool
+    {
+        $catId = (int) $this->input('category_id');
+        if (!$catId) {
+            return false;
+        }
+
+        $category = Category::find($catId);
+        if (!$category) {
+            return false;
+        }
+
+        $haystack = strtolower(($category->slug ?? '') . ' ' . ($category->name ?? ''));
+
+        return preg_match('/zamrud|emerald/', $haystack) === 1;
     }
 
     protected function allowedTreatments(): array
@@ -57,7 +76,9 @@ abstract class GemFormRequest extends FormRequest
             'category_id' => ['required', 'exists:categories,id'],
             'store_name' => ['nullable', 'string', 'max:120'],
             'item_type' => ['required', Rule::in(['loose', 'ring'])],
-            'treatment' => ['required', 'string', Rule::in($this->allowedTreatments())],
+            'treatment' => $this->isZamrudCategory()
+                ? ['nullable', 'string', 'max:120']
+                : ['required', 'string', Rule::in($this->allowedTreatments())],
             'carat' => ['required', 'numeric', 'min:0.01', 'max:9999.99'],
             'dimensions' => ['nullable', 'string', 'max:120'],
             'origin' => ['nullable', 'string', 'max:120'],

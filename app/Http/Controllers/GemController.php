@@ -123,7 +123,24 @@ class GemController extends Controller
 
             $gem->update(['current_bid' => $amount]);
 
-            return back()->with('success', 'BID sebesar Rp ' . number_format($amount, 0, ',', '.') . ' berhasil diajukan! Anda sekarang memimpin lelang.');
+            return back()->with('success', 'BID sebesar Rp ' . number_format($amount, 0, ',', '.') . ' berhasil diajukan! Anda sekarang memimpin lelang.');            $secondsLeft = $gem->end_time ? now()->diffInSeconds($gem->end_time, false) : 0;
+            $extended = false;
+            $updates = ['current_bid' => $amount];
+
+            // Anti-sniping: jika ada bid di 2 menit terakhir (<= 120 detik), perpanjang jadi +3 menit dari sekarang
+            if ($secondsLeft > 0 && $secondsLeft <= 120) {
+                $updates['end_time'] = now()->addMinutes(3);
+                $extended = true;
+            }
+
+            $gem->update($updates);
+
+            $msg = 'BID sebesar Rp ' . number_format($amount, 0, ',', '.') . ' berhasil diajukan! Anda sekarang memimpin lelang.';
+            if ($extended) {
+                $msg .= ' Waktu lelang otomatis diperpanjang +3 menit (anti-sniping)!';
+            }
+
+            return back()->with('success', $msg);
         });
     }
 
@@ -158,7 +175,7 @@ class GemController extends Controller
         });
     }
 
-    private function resolveTreatmentOptions(?Category $category): array
+        private function resolveTreatmentOptions(?Category $category): array
     {
         if (!$category) {
             return [];
@@ -169,7 +186,6 @@ class GemController extends Controller
         $family = match (true) {
             preg_match('/safir|sapphire/', $haystack) === 1 => 'sapphire',
             preg_match('/ruby|rubi/', $haystack) === 1 => 'ruby',
-            preg_match('/zamrud|emerald/', $haystack) === 1 => 'zamrud',
             default => null,
         };
 

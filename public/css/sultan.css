@@ -1,17 +1,19 @@
 /* ==========================================================
-   NATURE EDEN GEMS AND JEWELRY - Emerald & Gold Luxury UI
+   NATURE EDEN GEMS AND JEWELRY - Custom Palette UI
    ========================================================== */
 
 :root {
-    --emerald: #136758;
-    --emerald-deep: #0B3F36;
-    --emerald-soft: #1B8270;
-    --emerald-tint: #EAF4F1;
-    --gold: #CFAA55;
-    --gold-soft: #F5EBD1;
+    --emerald: #0B4429;
+    --emerald-deep: #072E1B;
+    --emerald-soft: #135E3A;
+    --emerald-tint: #EAF3EE;
+    --gold: #D3C480;
+    --gold-soft: #F4EED4;
     --cream: #F6F1EA;
     --ring: #22252A;
-    --ruby: #9E4747;
+    --ruby: #5F1D2C;
+    --amber: #F28C28;
+    --sapphire: #25387B;
 }
 
 html.lenis, html.lenis body {
@@ -53,16 +55,15 @@ input, select, textarea, button {
     background-repeat: no-repeat;
     background-size: 100% auto;
     background-position: center 35%;
-
 }
 
 /* Luxury Emerald Gradient Surfaces */
 .bg-emerald-luxury {
-    background: linear-gradient(135deg, #0B3F36 0%, #136758 55%, #177867 100%);
+    background: linear-gradient(135deg, #072E1B 0%, #0B4429 55%, #135E3A 100%);
 }
 
 .header-scrolled {
-    box-shadow: 0 12px 32px -8px rgba(11, 63, 54, 0.35);
+    box-shadow: 0 12px 32px -8px rgba(11, 68, 41, 0.35);
     backdrop-filter: blur(10px);
 }
 
@@ -92,9 +93,9 @@ input, select, textarea, button {
     background-repeat: no-repeat;
 }
 
-.hero-tone-emerald  { background-color: #136758; background-image: linear-gradient(135deg, #0B3F36 0%, #136758 60%, #1B8270 100%); }
-.hero-tone-ring     { background-color: #1E2524; background-image: linear-gradient(135deg, #0B3F36 0%, #22252A 100%); }
-.hero-tone-sapphire { background-color: #16494A; background-image: linear-gradient(135deg, #0B3F36 0%, #2B5666 100%); }
+.hero-tone-emerald  { background-color: #0B4429; background-image: linear-gradient(135deg, #072E1B 0%, #0B4429 60%, #135E3A 100%); }
+.hero-tone-ring     { background-color: #1E2524; background-image: linear-gradient(135deg, #0B4429 0%, #22252A 100%); }
+.hero-tone-sapphire { background-color: #25387B; background-image: linear-gradient(135deg, #0B4429 0%, #25387B 100%); }
 
 .hero-arrow {
     position: absolute;
@@ -103,18 +104,18 @@ input, select, textarea, button {
     width: 46px;
     height: 46px;
     border-radius: 9999px;
-    border: 1px solid rgba(207, 170, 85, 0.75);
-    background: rgba(11, 63, 54, 0.65);
+    border: 1px solid rgba(211, 196, 128, 0.75);
+    background: rgba(11, 68, 41, 0.65);
     backdrop-filter: blur(6px);
-    color: #CFAA55;
+    color: #D3C480;
     font-size: 16px;
     cursor: pointer;
     transition: background 0.25s, color 0.25s, transform 0.25s;
     z-index: 5;
 }
 .hero-arrow:hover {
-    background: #CFAA55;
-    color: #0B3F36;
+    background: #D3C480;
+    color: #0B4429;
     transform: translateY(-50%) scale(1.06);
 }
 .hero-prev { left: 20px; }
@@ -133,30 +134,30 @@ input, select, textarea, button {
     width: 10px;
     height: 10px;
     border-radius: 9999px;
-    border: 1px solid #CFAA55;
-    background: rgba(11, 63, 54, 0.35);
+    border: 1px solid #D3C480;
+    background: rgba(11, 68, 41, 0.35);
     cursor: pointer;
     padding: 0;
     transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s;
 }
-.hero-dot.active { width: 30px; background: #CFAA55; }
+.hero-dot.active { width: 30px; background: #D3C480; }
 
-/* SweetAlert2 Emerald & Gold Theme */
+/* SweetAlert2 Theme */
 .swal2-popup.sultan-swal {
     background: #FAF7F2 !important;
     color: #22252A !important;
-    border: 1.5px solid rgba(207, 170, 85, 0.65) !important;
+    border: 1.5px solid rgba(211, 196, 128, 0.65) !important;
     border-radius: 1.5rem !important;
-    box-shadow: 0 25px 50px -12px rgba(11, 63, 54, 0.28) !important;
+    box-shadow: 0 25px 50px -12px rgba(11, 68, 41, 0.28) !important;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
 }
 .swal2-title.sultan-swal-title {
     font-family: 'Playfair Display', Georgia, serif !important;
-    color: #0B3F36 !important;
+    color: #0B4429 !important;
     font-weight: 800 !important;
 }
 .swal2-confirm.sultan-swal-confirm {
-    background: #136758 !important;
+    background: #0B4429 !important;
     color: #F6F1EA !important;
     border-radius: 0.75rem !important;
     font-weight: 800 !important;
@@ -166,7 +167,7 @@ input, select, textarea, button {
     padding: 0.8rem 1.5rem !important;
 }
 .swal2-confirm.sultan-swal-confirm:hover {
-    background: #0B3F36 !important;
+    background: #072E1B !important;
 }
 .swal2-cancel.sultan-swal-cancel {
     background: #E6DDCF !important;
@@ -179,17 +180,17 @@ input, select, textarea, button {
     padding: 0.8rem 1.5rem !important;
 }
 .swal2-toast.sultan-swal-toast {
-    background: #0B3F36 !important;
+    background: #0B4429 !important;
     color: #F6F1EA !important;
-    border: 1px solid rgba(207, 170, 85, 0.6) !important;
+    border: 1px solid rgba(211, 196, 128, 0.6) !important;
     border-radius: 1rem !important;
 }
 
 /* Custom scrollbar for bid history */
 .sultan-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
 .sultan-scroll::-webkit-scrollbar-track { background: #F6F1EA; border-radius: 999px; }
-.sultan-scroll::-webkit-scrollbar-thumb { background: rgba(19, 103, 88, 0.35); border-radius: 999px; }
-.sultan-scroll::-webkit-scrollbar-thumb:hover { background: #136758; }
+.sultan-scroll::-webkit-scrollbar-thumb { background: rgba(11, 68, 41, 0.35); border-radius: 999px; }
+.sultan-scroll::-webkit-scrollbar-thumb:hover { background: #0B4429; }
 
 /* Hide scrollbar for Shopee-style horizontal mobile category strips */
 .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -197,16 +198,15 @@ input, select, textarea, button {
 
 /* Crisp Emerald-Gold card outline for product selection */
 .gem-card-outline {
-    border: 1.5px solid rgba(19, 103, 88, 0.22);
-    box-shadow: 0 2px 10px -3px rgba(11, 63, 54, 0.08), 0 0 0 1px rgba(207, 170, 85, 0.22);
+    border: 1.5px solid rgba(11, 68, 41, 0.22);
+    box-shadow: 0 2px 10px -3px rgba(11, 68, 41, 0.08), 0 0 0 1px rgba(211, 196, 128, 0.28);
 }
 .gem-card-outline:hover {
-    border-color: #136758;
-    box-shadow: 0 14px 28px -10px rgba(19, 103, 88, 0.22), 0 0 0 1.5px rgba(207, 170, 85, 0.55);
+    border-color: #0B4429;
+    box-shadow: 0 14px 28px -10px rgba(11, 68, 41, 0.22), 0 0 0 1.5px rgba(211, 196, 128, 0.65);
 }
 
 @media (max-width: 640px) {
     .hero-arrow { display: none; }
     .hero-slider { height: 60vh; min-height: 360px; }
 }
-

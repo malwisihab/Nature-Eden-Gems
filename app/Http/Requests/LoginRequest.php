@@ -13,17 +13,15 @@ class LoginRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        if ($this->has('email')) {
-            $this->merge([
-                'email' => strtolower(trim((string) $this->input('email'))),
-            ]);
-        }
+        $this->merge([
+            'login' => trim((string) $this->input('login', '')),
+        ]);
     }
 
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email:rfc', 'max:255'],
+            'login' => ['required', 'string', 'max:255'],
             'password' => ['required', 'string', 'max:255'],
         ];
     }
@@ -31,8 +29,7 @@ class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.required' => 'Alamat email wajib diisi.',
-            'email.email' => 'Format alamat email tidak valid.',
+            'login.required' => 'Nomor WhatsApp atau email wajib diisi.',
             'password.required' => 'Kata sandi wajib diisi.',
         ];
     }

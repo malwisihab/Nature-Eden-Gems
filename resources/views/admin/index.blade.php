@@ -11,7 +11,7 @@
             <span>&rsaquo;</span>
             <span class="text-sultan-emerald-deep font-extrabold">ADMINISTRATOR CONTROL PANEL</span>
         </nav>
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
                 <h1 class="font-serif text-2xl md:text-3xl font-black text-sultan-emerald-deep uppercase tracking-tight">
                     <i class="fa fa-crown text-sultan-gold mr-2"></i>Admin Panel: Manajemen Lelang
@@ -19,17 +19,43 @@
                 <p class="text-xs text-zinc-500 mt-1">Publikasikan batu baru, upload galeri &amp; video, serta kelola status lelang.</p>
             </div>
 
-             <a href="{{ route('admin.posts.index') }}"
+            <div class="flex flex-wrap items-center gap-2.5">
+                <a href="{{ route('admin.contact.edit') }}"
+                   class="motion-btn inline-flex items-center space-x-2 bg-white hover:bg-sultan-emerald-tint text-sultan-emerald-deep border border-sultan-gold/60 px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-widest transition shadow-sm">
+                    <i class="fa fa-address-book text-[11px] text-sultan-emerald"></i>
+                    <span>KELOLA KONTAK</span>
+                </a>
+
+                <a href="{{ route('admin.posts.index') }}"
                    class="motion-btn inline-flex items-center space-x-2 bg-sultan-gold hover:bg-sultan-emerald text-sultan-emerald-deep hover:text-sultan-cream px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-widest transition shadow-sm">
                     <i class="fa fa-newspaper text-[10px]"></i>
                     <span>KELOLA INFO BATU</span>
                 </a>
-                
-            <a href="{{ route('gems.index') }}" target="_blank" rel="noopener noreferrer"
-               class="motion-btn inline-flex items-center space-x-2 bg-sultan-emerald hover:bg-sultan-emerald-deep text-sultan-cream px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-widest transition shadow-sm">
-                <span>LIHAT LIVE KATALOG</span>
-                <i class="fa fa-external-link-alt text-[10px] text-sultan-gold"></i>
-            </a>
+
+                <a href="{{ route('gems.index') }}" target="_blank" rel="noopener noreferrer"
+                   class="motion-btn inline-flex items-center space-x-2 bg-sultan-emerald hover:bg-sultan-emerald-deep text-sultan-cream px-5 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-widest transition shadow-sm">
+                    <span>LIHAT LIVE KATALOG</span>
+                    <i class="fa fa-external-link-alt text-[10px] text-sultan-gold"></i>
+                </a>
+
+                <a href="{{ route('admin.newsletter.index') }}"
+                   class="motion-btn inline-flex items-center space-x-2 bg-white hover:bg-sultan-emerald-tint text-sultan-emerald-deep border border-sultan-gold/60 px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-widest transition shadow-sm">
+                    <i class="fa fa-envelope text-[11px] text-sultan-emerald"></i>
+                    <span>SUBSCRIBER</span>
+                </a>
+
+                <a href="{{ route('admin.users.index') }}"
+                class="motion-btn inline-flex items-center space-x-2 bg-white hover:bg-sultan-emerald-tint text-sultan-emerald-deep border border-sultan-gold/60 px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-widest transition shadow-sm">
+                    <i class="fa fa-users text-[11px] text-sultan-emerald"></i>
+                    <span>KELOLA USER</span>
+                </a>
+
+                <a href="{{ route('admin.orders.index') }}"
+                class="motion-btn inline-flex items-center space-x-2 bg-white hover:bg-sultan-emerald-tint text-sultan-emerald-deep border border-sultan-gold/60 px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-widest transition shadow-sm">
+                    <i class="fa fa-truck-fast text-[11px] text-sultan-emerald"></i>
+                    <span>PESANAN &amp; RESI</span>
+                </a>
+            </div>
         </div>
     </div>
 

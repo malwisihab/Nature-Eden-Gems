@@ -174,8 +174,15 @@ class AdminController extends Controller
             ? $gem->end_time->copy()->addDay()
             : now()->addDay();
 
-        $gem->update(['end_time' => $newEnd, 'winner_id' => null]);
-
+        $gem->forceFill([
+            'end_time'        => $newEnd,
+            'winner_id'       => null,
+            'shipping_status' => 'pending_payment',
+            'courier'         => null,
+            'tracking_number' => null,
+            'shipped_at'      => null,
+        ])->save();
+        
         return back()->with('success', 'Waktu lelang "' . $gem->title . '" berhasil diperpanjang +24 Jam!');
     }
 

@@ -3,13 +3,19 @@
     $isNew = $gem->created_at && $gem->created_at->gt(now()->subDays(3));
     $hasBids = $gem->bids->count() > 0;
     $displayPrice = $gem->current_bid > 0 ? $gem->current_bid : $gem->openBidAmount();
+
+    $imgSrc = $gem->image_url;
+    $imgHost = $imgSrc ? parse_url($imgSrc, PHP_URL_HOST) : null;
+    if (in_array($imgHost, ['127.0.0.1', 'localhost'], true)) {
+        $imgSrc = parse_url($imgSrc, PHP_URL_PATH) ?: $imgSrc;
+    }
 @endphp
 
-<article class="gsap-card gem-card-outline group bg-white rounded-xl sm:rounded-2xl overflow-hidden transition-all duration-300 flex flex-col justify-between relative">
+<article data-gem-id="{{ $gem->id }}" class="gsap-card gem-card-outline group bg-white rounded-xl sm:rounded-2xl overflow-hidden transition-all duration-300 flex flex-col justify-between relative">
     <div>
         <!-- Foto Produk -->
         <a href="{{ route('gems.show', $gem->slug) }}" class="block relative aspect-square bg-sultan-emerald-tint/35 overflow-hidden border-b border-sultan-gold/25 p-1.5 sm:p-2.5">
-            <img src="{{ $gem->image_url }}" alt="{{ $gem->title }}" loading="lazy"
+            <img src="{{ $imgSrc }}" alt="{{ $gem->title }}" loading="lazy"
                  onerror="this.onerror=null;this.src=window.GEM_PLACEHOLDER"
                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500 rounded-lg sm:rounded-xl {{ $isEnded ? 'grayscale opacity-75' : '' }}">
 

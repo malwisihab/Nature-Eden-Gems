@@ -3,7 +3,7 @@
 @section('title', 'Info Permata - Nature Eden Gems')
 
 @section('content')
-<div class="container mx-auto px-4 py-8 max-w-6xl">
+<div class="container mx-auto px-3 sm:px-4 py-4 lg:py-8 max-w-6xl">
     <div class="lg:grid lg:grid-cols-[250px_minmax(0,1fr)_300px] lg:gap-8 items-start">
 
         {{-- Sisi kiri (desktop saja) --}}
@@ -23,7 +23,7 @@
         </aside>
 
         {{-- Feed tengah --}}
-        <main class="w-full max-w-[600px] mx-auto min-w-0">
+        <div class="w-full max-w-[600px] mx-auto min-w-0">
             <div class="mb-4 px-1 lg:hidden">
                 <h1 class="font-serif text-2xl font-black uppercase tracking-wider text-sultan-emerald-deep">Info Permata</h1>
                 <p class="text-xs text-zinc-500 mt-1">Informasi, tips, dan cerita seputar batu permata.</p>
@@ -42,7 +42,7 @@
             </div>
 
             <div id="feed-sentinel" class="h-12 text-center text-[11px] text-zinc-400 font-bold uppercase pt-4" data-next="{{ $posts->nextPageUrl() }}"></div>
-        </main>
+        </div>
 
         {{-- Sisi kanan (desktop saja) --}}
         <aside class="hidden lg:block sticky top-24 space-y-4">
