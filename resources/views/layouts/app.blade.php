@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0B4429">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Nature Eden Gems and Jewelry - Exclusive Gemstones & Heritage Jewelry')</title>
+    <title>@yield('title', 'Nature Eden Gems and Jewelry - Exclusive Gemstones dan Heritage Jewelry')</title>
     <link rel="icon" href="{{ asset('images/logo-sultan.jpeg') }}">
 
     <!-- PWA -->
@@ -241,8 +241,9 @@
                  : (request()->routeIs('posts.*') ? route('posts.index') : route('home'));
 
         $siteContact = \App\Models\SiteSetting::contact();
-        $waUrl = 'https://wa.me/' . $siteContact['whatsapp'] . '?text=' . rawurlencode($siteContact['wa_message']);   
-         @endphp
+
+        $waUrl = 'https://wa.me/' . $siteContact['whatsapp'] . '?text=' . rawurlencode($siteContact['wa_message']);
+        @endphp
 
     <header id="mainSiteHeader" class="bg-sultan-emerald border-b-2 border-sultan-gold/60 sticky top-0 z-50 transition-shadow duration-300">
         <!-- App bar HP/tablet (Konsep 1: Header besar, tegas, & nyaman) -->
@@ -460,18 +461,17 @@
                 </div>
 
                 <div class="sheet-stagger sheet-stagger-3 bg-white rounded-2xl shadow-sm overflow-hidden divide-y divide-zinc-100">
-                    <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer" class="{{ $mBase }}">
-                        <i class="fab fa-whatsapp w-5 text-center text-[#25D366] text-[18px]"></i>
-                        <span class="flex-1">Konsultasi Gratis</span>
-                        <i class="fa fa-chevron-right text-[11px] text-zinc-400"></i>
-                    </a>
-
-                     <button type="button" id="pwaInstallBtn" class="hidden w-full text-left {{ $mBase }}">
+                    <button type="button" id="pwaInstallBtn" class="hidden w-full text-left {{ $mBase }}">
                         <i class="fa fa-mobile-screen-button w-5 text-center text-sultan-gold text-[18px]"></i>
                         <span class="flex-1">Install Aplikasi</span>
                         <span class="text-[10px] font-extrabold uppercase bg-sultan-emerald-tint text-sultan-emerald px-2 py-0.5 rounded-full">App</span>
                     </button>
 
+                    <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer" class="{{ $mBase }}">
+                        <i class="fab fa-whatsapp w-5 text-center text-[#25D366] text-[18px]"></i>
+                        <span class="flex-1">Konsultasi Gratis</span>
+                        <i class="fa fa-chevron-right text-[11px] text-zinc-400"></i>
+                    </a>
                     @auth
                         @if(Auth::user()->isAdmin())
                             <a href="{{ route('admin.index') }}" class="{{ $mBase }}">
