@@ -52,13 +52,6 @@ class AdminPostController extends Controller
 
     public function update(Request $request, Post $post)
     {
-         logger()->info('UPDATE POST', [
-        'has_cover'   => $request->hasFile('cover'),
-        'gallery_cnt' => count((array) $request->file('gallery', [])),
-        'files'       => collect($request->allFiles())->map(fn ($f) => is_array($f) ? count($f) : $f->getClientOriginalName() . ' ' . $f->getSize())->all(),
-        'content_len' => $request->server('CONTENT_LENGTH'),
-    ]);
-    
         $data = $this->validated($request);
 
         // Slug sengaja tidak diubah supaya link yang sudah dibagikan tetap hidup
