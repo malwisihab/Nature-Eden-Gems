@@ -43,7 +43,7 @@ return [
 
         'fonnte' => [
         'token' => env('FONNTE_TOKEN'),
-        'otp_enabled' => (bool) env('WHATSAAP_OTP_ENABLED', false),
+        'otp_enabled' => (bool) env('WHATSAPP_OTP_ENABLED', false),
     ],
 
 ];
