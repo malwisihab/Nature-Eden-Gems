@@ -20,10 +20,15 @@ class WhatsappOtpService
             . "Berlaku selama 10 menit. Jangan berikan kode ini kepada siapa pun.";
 
         $token = config('services.fonnte.token');
-
+        
         if (empty($token)) {
-            Log::info("[OTP WHATSAPP LOKAL] Tujuan: {$digits} | Kode OTP: {$code}");
-            return;
+            if (app()->environment('local')) {
+                Log::info("[OTP WHATSAPP LOKAL] Tujuan: {$digits} | Kode OTP: {$code}");
+                return;
+            }
+
+            Log::error('Fonnte token belum diset, OTP tidak terkirim.');
+            throw new RuntimeException('Layanan OTP belum dikonfigurasi.');
         }
 
         $response = Http::withHeaders([
